@@ -1,14 +1,23 @@
+<div align="center">
+
 # camera-studio
 
-<p align="center"><img src="docs/banner.svg" alt="camera-studio: a recording studio in your browser, on Linux" width="640"></p>
+**Browser recording studio & audio loop station for Linux: multi-camera webcams or Android phone camera, isolated tracks, and auto-reconnecting OBS panel.**
 
-**Film yourself playing or talking on Linux, and keep every microphone and loop as its own track.** For webcams, or an
-Android phone inside OBS.
+[![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
+![Linux + PipeWire](https://img.shields.io/badge/platform-Linux%20%C2%B7%20PipeWire-30d158)
 
-- **One page to record.** Up to two cameras, side by side or picture in picture, horizontal or vertical. No OBS needed.
-- **Play over yourself.** A loop station with count-in, metronome, undo and latency calibration.
-- **A phone camera that comes back.** The OBS half watches the Android camera and the microphone and reconnects them
-  when they stop.
+<p>
+  <a href="#install">Quick Start</a>
+</p>
+
+</div>
+
+---
+
+- **One page to record:** up to two cameras (side-by-side or picture-in-picture, horizontal or vertical), no OBS required.
+- **Built-in loop station:** count-in, metronome, undo, and latency calibration with every microphone and loop kept as its own track.
+- **Self-healing phone camera:** watches the Android camera and microphone streams and reconnects them automatically when they drop.
 
 ## Install
 
