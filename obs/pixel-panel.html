@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel camera</title>
 <!-- Camera panel served by pixel-obs: browser, embedding page or Qt window (`pixel-obs window`). Relative URLs, so it
      also works behind a reverse proxy. -->
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,21 +18,21 @@
 <body>
 <main class="wrap" id="view-main">
   <header><h1>Pixel camera</h1><span class="pill idle" id="camera">Loading…</span>
-    <button class="btn icon ghost" id="open-settings" aria-label="Settings" title="Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+    <button class="btn icon ghost" id="open-settings" aria-label="Settings" title="Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></header>
   <section class="card" aria-labelledby="t-cam">
     <h2 id="t-cam">Turn on the camera</h2>
     <div class="duo">
       <button class="mode" data-cmd="vertical" id="b-vertical" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/></svg>Vertical<small>Phone upright · 9:16</small></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/></svg>Vertical<small>Upright, 9:16</small></button>
       <button class="mode" data-cmd="horizontal" id="b-horizontal" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5"/></svg>Horizontal<small>Phone sideways · 16:9</small></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5"/></svg>Horizontal<small>Sideways, 16:9</small></button>
     </div>
     <button class="btn bad full" data-cmd="off" id="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg>Turn off camera</button>
   </section>
   <section class="card" aria-labelledby="t-img">
     <h2 id="t-img">Adjust the picture</h2>
     <div class="trio">
-      <button class="tool" data-cmd="rotate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg>Rotate 90°<small id="l-quarter">now 0°</small></button>
+      <button class="tool" data-cmd="rotate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg>Rotate 90°<small id="l-quarter">0°</small></button>
       <button class="tool" data-cmd="flip" id="b-flip" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>Flip 180°<small id="l-flip">off</small></button>
       <button class="tool" data-cmd="mirror" id="b-mirror" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M9 7l-6 10h6zM15 7l6 10h-6z"/></svg>Mirror<small id="l-mirror">off</small></button>
     </div>
@@ -55,51 +55,51 @@
   <header><button class="btn icon ghost" id="back" aria-label="Back to the controls" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h1 id="t-settings" tabindex="-1">Settings</h1></header>
   <p class="err" id="s-err" role="alert"></p>
-  <p class="card welcome" id="welcome" hidden><b>Welcome.</b> Four short steps: your phone, your camera, your microphone, then a test. You can change all of this later from the gear icon.</p>
+  <p class="welcome" id="welcome" hidden><b>Welcome.</b> Four short steps: your phone, your camera, your microphone, then a test. You can change all of this later from the gear icon.</p>
   <nav class="wiz" id="wiz" aria-label="Setup steps" hidden>
     <span id="wiz-n" role="status"></span>
     <span class="wiz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </nav>
   <section class="card" aria-labelledby="t-phone">
     <h2 id="t-phone">Phone</h2>
-    <div class="field"><label for="s-phone">Phone to use</label><select id="s-phone"></select>
+    <div class="field"><label id="l-phone">Phone to use</label><button class="pick block" id="s-phone" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-phone"><span class="pv">Loading…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <p class="hint" id="h-phone"></p></div>
     <div class="field"><span class="lbl" id="l-facing">Phone camera over Wi-Fi</span>
       <div class="seg" role="group" aria-labelledby="l-facing" data-key="facing"><button type="button" data-v="back">Back</button><button type="button" data-v="front">Front</button></div></div>
   </section>
   <section class="card" aria-labelledby="t-camera">
     <h2 id="t-camera">Camera</h2>
-    <div class="field"><label for="s-camera">Camera</label><select id="s-camera"></select>
+    <div class="field"><label id="l-camera">Camera</label><button class="pick block" id="s-camera" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-camera"><span class="pv">Loading…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <p class="hint" id="h-camera"></p></div>
-    <div class="field"><label for="s-size">Resolution</label><select id="s-size"></select></div>
+    <div class="field"><label id="l-size">Resolution</label><button class="pick block" id="s-size" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-size"><span class="pv">Loading…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
     <div class="field"><span class="lbl" id="l-fps">Frames per second</span>
       <div class="seg" role="group" aria-labelledby="l-fps" data-key="fps" data-num="1"><button type="button" data-v="15">15</button><button type="button" data-v="24">24</button><button type="button" data-v="30">30</button><button type="button" data-v="60">60</button></div></div>
     <div class="field"><span class="lbl" id="l-format">Default mode</span>
       <div class="seg" role="group" aria-labelledby="l-format" data-key="format"><button type="button" data-v="vertical">Vertical</button><button type="button" data-v="horizontal">Horizontal</button></div>
-      <p class="hint">Used when the camera turns on by itself and no mode was picked before.</p></div>
+      <p class="hint">Used when the camera turns on by itself before any mode is picked.</p></div>
     <div class="field"><span class="lbl" id="l-auto">Turn the camera on by itself</span>
       <div class="seg" role="group" aria-labelledby="l-auto" data-key="auto_on"><button type="button" data-v="plug">When plugged in</button><button type="button" data-v="always">Also at start</button><button type="button" data-v="never">Never</button></div>
-      <p class="hint">“When plugged in”: only when the camera appears after Pixel camera started, so a webcam that is always there stays off until you turn it on.</p></div>
+      <p class="hint">When plugged in: only a camera that appears after Pixel camera started, so an always-present webcam stays off until you turn it on.</p></div>
     <div class="field"><span class="lbl" id="l-canvas">Vertical mode in OBS</span>
       <div class="seg" role="group" aria-labelledby="l-canvas" data-key="canvas"><button type="button" data-v="profile">Own OBS profile</button><button type="button" data-v="current">Change my canvas</button></div>
-      <p class="hint">“Own OBS profile” leaves your profile as it is: Vertical switches to a profile called “Pixel camera vertical” (with your recording folder and format), Horizontal switches back. “Change my canvas” resizes the profile you are using.</p></div>
+      <p class="hint">Own OBS profile: Vertical switches to “Pixel camera vertical” (with your recording folder and format) and Horizontal switches back. Change my canvas resizes the profile you are using.</p></div>
     <div class="field"><span class="lbl" id="l-rot">Wi-Fi picture rotation</span>
       <div class="seg" role="group" aria-labelledby="l-rot" data-key="wifi_rotation" data-num="1"><button type="button" data-v="0">0°</button><button type="button" data-v="90">90°</button><button type="button" data-v="180">180°</button><button type="button" data-v="270">270°</button></div>
-      <p class="hint">Only for the phone over Wi-Fi: try another angle if its picture is sideways or upside down (USB is not affected).</p></div>
+      <p class="hint">Wi-Fi only: try another angle if the picture is sideways or upside down. USB is not affected.</p></div>
   </section>
   <section class="card" aria-labelledby="t-mic">
     <h2 id="t-mic">Microphone</h2>
-    <div class="field"><label for="s-mic">Input device</label><select id="s-mic"></select>
+    <div class="field"><label id="l-mic">Input device</label><button class="pick block" id="s-mic" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-mic"><span class="pv">Loading…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <p class="hint" id="h-mic"></p></div>
     <div class="field mic-opt"><span class="lbl" id="l-gain">Make the voice louder</span>
-      <div class="seg" role="group" aria-labelledby="l-gain" id="seg-gain"></div></div>
+      <div class="seg" role="group" aria-labelledby="l-gain" id="seg-gain" data-key="gain"></div></div>
     <div class="field mic-opt switches">
-      <label class="chk"><input type="checkbox" id="s-ns"> Noise suppression</label>
-      <label class="chk"><input type="checkbox" id="s-lim"> Limiter (keeps loud sounds from distorting)</label></div>
+      <button type="button" class="chk switch-row" role="switch" aria-checked="false" id="s-ns"><span>Noise suppression</span><i class="sw-track" aria-hidden="true"></i></button>
+      <button type="button" class="chk switch-row" role="switch" aria-checked="false" id="s-lim"><span>Limiter (keeps loud sounds from distorting)</span><i class="sw-track" aria-hidden="true"></i></button></div>
   </section>
   <section class="card test" aria-labelledby="t-test" id="card-test">
     <h2 id="t-test">Test</h2>
-    <p class="hint">Uses what is on screen and saves nothing. Listens to the microphone for a few seconds and shows the camera picture. If the camera is off, it is turned on for the test and turned off again.</p>
+    <p class="hint">Uses the settings on screen and saves nothing. Shows the camera picture and checks the microphone. If the camera is off, it is turned on for the test and turned off again.</p>
     <div class="row-btns"><button class="btn full" id="test" type="button">Test the microphone and camera</button></div>
     <p class="hint" id="h-test" hidden></p>
     <div id="test-out" hidden>
@@ -114,6 +114,7 @@
 <p id="message" role="status" hidden></p>
 <script>
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const buttons = [...document.querySelectorAll("button[data-cmd]")];
 let busy = false, local = null, serviceStopped = false;   // local: answer to the last command
 function setPill(id, text, cls) {
@@ -127,6 +128,121 @@ function say(text, bad) {
   m.hidden = !text;
   m.classList.toggle("bad", !!bad);
 }
+// ---------- theme-matched pickers (replace native selects)
+let pickMenu = null, pickAnchor = null, pickHot = -1, pickOpenedAt = 0;
+const PICKS = new Map();
+function attachPick(el, onChange) {
+  if (!el) return;
+  PICKS.set(el, {el, opts: [], v: "", onChange});
+  el.setAttribute("role", "combobox"); el.setAttribute("aria-haspopup", "listbox"); el.setAttribute("aria-expanded", "false");
+  el.addEventListener("keydown", (e) => {
+    if (el.disabled) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); e.stopPropagation();
+      if (pickMenu && pickAnchor === el) pickClose(true); else pickOpen(el);
+    } else if (e.key === "Escape" && pickMenu && pickAnchor === el) {
+      e.preventDefault(); e.stopPropagation(); pickClose(true);
+    }
+  });
+}
+function pickPaint(st) {
+  const pv = st.el.querySelector(".pv"); if (!pv) return;
+  const o = st.opts.find((x) => String(x[0] ?? "") === st.v);
+  const label = o ? o[1] : st.v;
+  if (pv.textContent !== (label || " ")) pv.textContent = label || " ";
+  st.el.title = label || "";
+}
+function pickRender(st) {
+  if (!pickMenu) return;
+  pickMenu.innerHTML = st.opts.map((o, i) => `<button type="button" class="pick-opt" role="option" id="pick-opt-${i}" data-i="${i}" aria-selected="${String(o[0] ?? "") === st.v}">${esc(o[1])}</button>`).join("")
+    || '<p class="pick-empty">No option</p>';
+}
+function pickHotPaint() {
+  if (!pickMenu || !pickAnchor) return;
+  pickMenu.querySelectorAll(".pick-opt").forEach((b, i) => { const on = i === pickHot; b.classList.toggle("hot", on); if (on) pickMenu.setAttribute("aria-activedescendant", b.id); });
+  pickMenu.querySelector(`.pick-opt[data-i="${pickHot}"]`)?.scrollIntoView?.({block: "nearest"});
+}
+function pickMove(d) {
+  if (!pickMenu || !pickAnchor) return;
+  const st = PICKS.get(pickAnchor); if (!st || !st.opts.length) return;
+  pickHot = (Math.max(0, pickHot) + d + st.opts.length) % st.opts.length; pickHotPaint();
+}
+function pickPosition() {
+  if (!pickMenu || !pickAnchor) return;
+  const r = pickAnchor.getBoundingClientRect(), mw = pickMenu.offsetWidth, mh = pickMenu.offsetHeight;
+  let left = Math.max(8, Math.min(r.left, innerWidth - mw - 8));
+  let top = r.bottom + 6;
+  if (top + mh > innerHeight - 8 && r.top - mh - 6 >= 8) top = r.top - mh - 6;
+  pickMenu.style.left = left + "px"; pickMenu.style.top = Math.max(8, top) + "px";
+}
+function pickOpen(el) {
+  const st = PICKS.get(el); if (!st || el.disabled) return;
+  pickClose(false);
+  pickAnchor = el; el.setAttribute("aria-expanded", "true"); pickOpenedAt = performance.now();
+  const m = document.createElement("div"); m.className = "pick-menu"; m.setAttribute("role", "listbox"); m.tabIndex = -1;
+  pickMenu = m; pickRender(st); document.body.append(m);
+  const r = el.getBoundingClientRect(); m.style.minWidth = Math.min(Math.max(r.width, 170), innerWidth - 16) + "px";
+  const sel = st.opts.findIndex((x) => String(x[0] ?? "") === st.v); pickHot = sel >= 0 ? sel : 0;
+  pickHotPaint(); pickPosition(); m.focus({preventScroll: true});
+  m.addEventListener("click", (e) => {
+    const b = e.target.closest(".pick-opt"); if (!b) return;
+    const o = st.opts[+b.dataset.i]; if (o) pickChoose(el, String(o[0] ?? ""));
+  });
+  m.addEventListener("mousedown", (e) => e.preventDefault());
+}
+function pickClose(restore) {
+  if (pickMenu) pickMenu.remove();
+  if (pickAnchor) pickAnchor.setAttribute("aria-expanded", "false");
+  const a = pickAnchor; pickMenu = null; pickAnchor = null; pickHot = -1;
+  if (restore && a) a.focus({preventScroll: true});
+}
+function pickChoose(el, v) {
+  const st = PICKS.get(el); if (!st) return;
+  const old = st.v; st.v = v; pickClose(true); pickPaint(st);
+  if (old !== v) st.onChange?.(v);
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest?.(".pick");
+  if (el && !e.target.closest?.(".pick-menu")) {
+    e.preventDefault(); e.stopPropagation();
+    if (!el.disabled) { if (pickMenu && pickAnchor === el) pickClose(true); else pickOpen(el); }
+    return;
+  }
+  if (pickMenu && !e.target.closest?.(".pick-menu")) pickClose(false);
+}, true);
+document.addEventListener("keydown", (e) => {
+  if (!pickMenu) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); pickMove(1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); e.stopPropagation(); pickMove(-1); }
+  else if (e.key === "Home") { e.preventDefault(); e.stopPropagation(); pickHot = 0; pickHotPaint(); }
+  else if (e.key === "End") { e.preventDefault(); e.stopPropagation(); pickHot = (PICKS.get(pickAnchor)?.opts.length || 1) - 1; pickHotPaint(); }
+  else if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault(); e.stopPropagation();
+    const st = pickAnchor && PICKS.get(pickAnchor); const o = st?.opts[pickHot];
+    if (st && o && pickAnchor) pickChoose(pickAnchor, String(o[0] ?? ""));
+  } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); pickClose(true); }
+  else if (e.key === "Tab") pickClose(false);
+}, true);
+addEventListener("resize", () => { if (performance.now() - pickOpenedAt > 200) pickClose(false); });
+document.addEventListener("scroll", (e) => { if (pickMenu && performance.now() - pickOpenedAt > 200 && e.target !== pickMenu) pickClose(false); }, true);
+function fill(id, base, items, current) {
+  const st = PICKS.get($(id)); if (!st) return;
+  const all = [...base, ...items];
+  if (current !== undefined && current !== null && !all.some((x) => x.value === current)) all.push({value: current, label: `(not connected) ${String(current).split("/").pop()}`});
+  st.opts = all.map((x) => [String(x.value ?? ""), x.label || ""]);
+  st.v = current == null ? "" : String(current);
+  pickPaint(st);
+  if (pickMenu && pickAnchor === st.el) { pickRender(st); pickHotPaint(); }
+}
+function setVal(id, val) {
+  const st = PICKS.get($(id)); if (!st) return;
+  if (val && !st.opts.some((o) => o[0] === val)) st.opts.push([String(val), `(not connected) ${String(val).split("/").pop()}`]);
+  st.v = val == null ? "" : String(val);
+  pickPaint(st);
+  if (pickMenu && pickAnchor === st.el) { pickRender(st); pickHotPaint(); }
+}
+const pickVal = (id) => PICKS.get($(id))?.v ?? "";
+
 async function poll() {
   let e;
   try {
@@ -158,7 +274,7 @@ async function poll() {
   for (const m of ["vertical", "horizontal"]) $("b-" + m).setAttribute("aria-pressed", String(!!(e.obs && e.camera && e.mode === m)));
   $("b-mirror").setAttribute("aria-pressed", String(!!e.mirror));
   $("b-flip").setAttribute("aria-pressed", String(!!e.flipped));
-  $("l-quarter").textContent = `now ${e.quarter ? "+" + 90 * e.quarter : 0}°`;
+  $("l-quarter").textContent = e.quarter ? `+${90 * e.quarter}°` : "0°";
   $("l-flip").textContent = e.flipped ? "on" : "off";
   $("l-mirror").textContent = e.mirror ? "on" : "off";
   if (busy) say(e.message || "Working…");
@@ -189,11 +305,14 @@ let cfg = null, devs = null, obsOpen = false, testing = false;
 let presets = {}, micPrev = "";   // gain / noise / limiter remembered per microphone
 const sameDeep = (a, b) => { const n = (x) => JSON.stringify(x, (k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v)); return n(a) === n(b); };
 const FRESH = { gain_db: null, noise_suppression: false, limiter: false };
-function stash() { if (micPrev) presets[micPrev] = { gain_db: gainGet(), noise_suppression: $("s-ns").checked, limiter: $("s-lim").checked }; }
+const swGet = (id) => $(id).getAttribute("aria-checked") === "true";
+const swSet = (id, v) => $(id).setAttribute("aria-checked", String(!!v));
+for (const id of ["s-ns", "s-lim"]) $(id).addEventListener("click", () => { if (!$(id).disabled) swSet(id, !swGet(id)); });
+function stash() { if (micPrev) presets[micPrev] = { gain_db: gainGet(), noise_suppression: swGet("s-ns"), limiter: swGet("s-lim") }; }
 function onMic() {
   stash();
-  const dev = $("s-mic").value; micPrev = dev;
-  if (dev) { const p = presets[dev] || FRESH; gainSeg(p.gain_db); $("s-ns").checked = p.noise_suppression; $("s-lim").checked = p.limiter; }
+  const dev = pickVal("s-mic"); micPrev = dev;
+  if (dev) { const p = presets[dev] || FRESH; gainSeg(p.gain_db); swSet("s-ns", p.noise_suppression); swSet("s-lim", p.limiter); }
   micOptionsEnabled();
 }
 // first run: one card at a time
@@ -208,19 +327,11 @@ function showStep(n, focus) {
   $("save").textContent = wiz.on ? "Save and finish" : "Save";
   $("wiz-n").textContent = wiz.on ? `Step ${wiz.n + 1} of 4` : "";
   document.querySelectorAll(".wiz-dots i").forEach((d, i) => d.classList.toggle("on", i <= wiz.n));
-  if (focus) (wiz.n === 3 ? $("t-test") : $(STEPS[wiz.n])).setAttribute("tabindex", "-1"), (wiz.n === 3 ? $("t-test") : $(STEPS[wiz.n])).focus();
+  if (focus) { const el = wiz.n === 3 ? $("t-test") : $(STEPS[wiz.n]); el.setAttribute("tabindex", "-1"); el.focus(); }
 }
 $("wiz-next").addEventListener("click", () => showStep(wiz.n + 1, true));
 $("wiz-back").addEventListener("click", () => showStep(wiz.n - 1, true));
 const GAINS = [null, 6, 10, 14];
-function fill(sel, base, items, current) {
-  sel.replaceChildren();
-  const all = [...base, ...items];
-  if (current !== undefined && current !== null && !all.some((x) => x.value === current))
-    all.push({ value: current, label: `(not connected) ${current.split("/").pop()}` });
-  for (const x of all) { const o = document.createElement("option"); o.value = x.value; o.textContent = x.label; sel.append(o); }
-  sel.value = current ?? "";
-}
 function segSet(group, value) {
   for (const b of group.querySelectorAll("button")) {
     const on = (group.dataset.num ? Number(b.dataset.v) : b.dataset.v) === value;
@@ -247,26 +358,26 @@ function gainGet() {
   return b && b.dataset.v !== "" ? Number(b.dataset.v) : null;
 }
 function micOptionsEnabled() {
-  const on = $("s-mic").value !== "";
+  const on = pickVal("s-mic") !== "";
   for (const e of document.querySelectorAll(".mic-opt input, .mic-opt button")) e.disabled = !on;
   document.querySelectorAll(".mic-opt").forEach((e) => e.classList.toggle("off", !on));
   $("h-mic").textContent = on ? (devs && devs.mics_from === "pipewire" ? "This list comes from the system: OBS has no microphone source to ask yet." : "")
-    : "No microphone chosen: Pixel camera adds no device, no sync delay and no filter. What it already set in OBS stays until you remove it there.";
+    : "No microphone chosen: Pixel camera adds no device, delay or filter. What is already set in OBS stays until you remove it there.";
 }
 function render() {
   const c = cfg.settings;
   $("welcome").hidden = !cfg.first_run;
   const phones = (devs ? devs.phones : []).map((p) => ({ value: p.serial, label: `${p.label} (${p.via.join(" + ").replace("wifi", "Wi-Fi").replace("usb", "USB")})` }));
-  fill($("s-phone"), [{ value: "", label: "Any phone adb finds (automatic)" }], phones, c.phone_serial);
+  fill("s-phone", [{ value: "", label: "Any phone adb finds (automatic)" }], phones, c.phone_serial);
   $("h-phone").textContent = !devs ? "" : phones.length ? ""
     : "No phone found. Plug it in with USB and allow USB debugging, or pair it for wireless debugging, then refresh.";
   const cams = (devs ? devs.cameras : []).map((x) => ({ value: x.value, label: x.label }));
-  fill($("s-camera"), [{ value: DEFAULT_GLOB, label: "Phone in USB webcam mode (automatic)" }], cams, c.camera_glob);
+  fill("s-camera", [{ value: DEFAULT_GLOB, label: "Phone in USB webcam mode (automatic)" }], cams, c.camera_glob);
   $("h-camera").textContent = !devs ? "" : cams.length ? "" : "No other USB camera found. A phone shows up here once it is plugged in and in webcam mode.";
   const sizes = ["1280x720", "1920x1080", "3840x2160"].map((v) => ({ value: v, label: v.replace("x", " × ") }));
-  fill($("s-size"), sizes, [], c.size);
+  fill("s-size", sizes, [], c.size);
   const mics = (devs ? devs.mics : []).map((x) => ({ value: x.value, label: x.label }));
-  fill($("s-mic"), [{ value: "", label: "None (leave the microphone alone)" }], mics, c.mic_device);
+  fill("s-mic", [{ value: "", label: "None (leave the microphone alone)" }], mics, c.mic_device);
   segSet(document.querySelector('[data-key="facing"]'), c.facing);
   segSet(document.querySelector('[data-key="fps"]'), c.fps);
   segSet(document.querySelector('[data-key="format"]'), c.format);
@@ -276,17 +387,17 @@ function render() {
   presets = JSON.parse(JSON.stringify(c.mic_presets || {})); micPrev = c.mic_device;
   const p = (c.mic_device && presets[c.mic_device]) || { gain_db: c.mic_gain_db, noise_suppression: c.mic_noise_suppression, limiter: c.mic_limiter };
   gainSeg(p.gain_db);
-  $("s-ns").checked = !!p.noise_suppression; $("s-lim").checked = !!p.limiter;
+  swSet("s-ns", !!p.noise_suppression); swSet("s-lim", !!p.limiter);
   micOptionsEnabled();
   wiz.on = !!cfg.first_run; showStep(wiz.on ? wiz.n : 0, false);
 }
 function formValues() {
   stash();
-  return { mic_presets: JSON.parse(JSON.stringify(presets)), auto_on: segGet(document.querySelector('[data-key="auto_on"]')), phone_serial: $("s-phone").value, camera_glob: $("s-camera").value, size: $("s-size").value,
-    mic_device: $("s-mic").value, facing: segGet(document.querySelector('[data-key="facing"]')),
+  return { mic_presets: JSON.parse(JSON.stringify(presets)), auto_on: segGet(document.querySelector('[data-key="auto_on"]')), phone_serial: pickVal("s-phone"), camera_glob: pickVal("s-camera"), size: pickVal("s-size"),
+    mic_device: pickVal("s-mic"), facing: segGet(document.querySelector('[data-key="facing"]')),
     fps: segGet(document.querySelector('[data-key="fps"]')), format: segGet(document.querySelector('[data-key="format"]')),
     wifi_rotation: segGet(document.querySelector('[data-key="wifi_rotation"]')), canvas: segGet(document.querySelector('[data-key="canvas"]')), mic_gain_db: gainGet(),
-    mic_noise_suppression: $("s-ns").checked, mic_limiter: $("s-lim").checked };
+    mic_noise_suppression: swGet("s-ns"), mic_limiter: swGet("s-lim") };
 }
 async function loadDevices() {
   $("refresh").disabled = true;
@@ -303,17 +414,10 @@ async function loadDevices() {
   if (cfg) { const keep = formValues(); render(); applyForm(keep); }
 }
 function applyForm(v) {   // a refresh keeps what the user already picked
-  const sel = (id, val) => {   // a choice that is no longer in the list stays, marked, next to the others
-    const e = $(id);
-    if (val && ![...e.options].some((o) => o.value === val)) {
-      const o = document.createElement("option"); o.value = val; o.textContent = `(not connected) ${val.split("/").pop()}`; e.append(o);
-    }
-    e.value = val;
-  };
-  sel("s-phone", v.phone_serial); sel("s-camera", v.camera_glob); sel("s-size", v.size); sel("s-mic", v.mic_device);
+  setVal("s-phone", v.phone_serial); setVal("s-camera", v.camera_glob); setVal("s-size", v.size); setVal("s-mic", v.mic_device);
   for (const k of ["facing", "fps", "format", "wifi_rotation", "canvas", "auto_on"]) segSet(document.querySelector(`[data-key="${k}"]`), v[k]);
   presets = JSON.parse(JSON.stringify(v.mic_presets || {})); micPrev = v.mic_device;
-  gainSeg(v.mic_gain_db); $("s-ns").checked = v.mic_noise_suppression; $("s-lim").checked = v.mic_limiter; micOptionsEnabled();
+  gainSeg(v.mic_gain_db); swSet("s-ns", v.mic_noise_suppression); swSet("s-lim", v.mic_limiter); micOptionsEnabled();
 }
 async function loadSettings() {
   try {
@@ -339,6 +443,7 @@ async function openSettings() {
   testState();
 }
 function closeSettings(focusGear = true) {
+  pickClose(false);
   vSet.hidden = true; vMain.hidden = false; history.replaceState(null, "", location.pathname + location.search);
   if (focusGear && !gear.hidden) gear.focus();
 }
@@ -346,7 +451,7 @@ gear.addEventListener("click", openSettings);
 $("back").addEventListener("click", () => closeSettings());
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !vSet.hidden) closeSettings(); });
 $("refresh").addEventListener("click", loadDevices);
-$("s-mic").addEventListener("change", onMic);
+attachPick($("s-phone")); attachPick($("s-camera")); attachPick($("s-size")); attachPick($("s-mic"), onMic);
 for (const g of [...document.querySelectorAll(".seg[data-key]"), $("seg-gain")]) g.addEventListener("click", (ev) => {
   const b = ev.target.closest("button"); if (!b || b.disabled) return;
   for (const x of g.querySelectorAll("button")) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }
@@ -358,7 +463,7 @@ $("save").addEventListener("click", async () => {
   if (!Object.keys(changed).length && !cfg.first_run) { $("s-ok").textContent = "Nothing to save: no setting was changed."; return; }
   const wasFirst = cfg.first_run, b = $("save"); b.disabled = true; b.setAttribute("aria-busy", "true"); $("s-ok").textContent = "Saving…";
   try {
-    const r = await fetch("api/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(changed) });
+    const r = await fetch("api/config", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(changed) });
     const j = await r.json();
     if (!r.ok || !j.ok) { $("s-ok").textContent = ""; $("s-err").textContent = j.message || "The settings were refused."; }
     else { cfg = j; $("welcome").hidden = true; $("s-ok").textContent = "Settings saved."; if (wasFirst) closeSettings(); }
@@ -369,7 +474,7 @@ $("test").addEventListener("click", async () => {
   testing = true; testState(); const b = $("test"); b.classList.add("busy"); b.setAttribute("aria-busy", "true"); say("Testing…");
   const label = b.textContent; b.textContent = "Testing… (a few seconds)";
   let j;
-  try { const r = await fetch("api/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formValues()) }); j = await r.json(); }
+  try { const r = await fetch("api/test", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(formValues()) }); j = await r.json(); }
   catch (err) { j = { ok: false, message: "The pixel-obs service is not answering." }; }
   testing = false; b.textContent = label; b.classList.remove("busy"); b.removeAttribute("aria-busy"); testState();
   const out = $("test-out"), notes = $("test-notes"); notes.replaceChildren();
@@ -380,7 +485,7 @@ $("test").addEventListener("click", async () => {
   $("test-meter").hidden = !j.mic;
   if (j.mic) {
     const db = j.mic.db, pct = db === null ? 0 : Math.max(0, Math.min(100, (db + 60) / 60 * 100));
-    $("test-bar").style.width = pct + "%"; $("test-bar").dataset.state = j.mic.state;
+    $("test-bar").style.transform = `scaleX(${pct / 100})`; $("test-bar").dataset.state = j.mic.state;
     $("test-db").textContent = j.mic.state === "off_air" ? "Not heard: the microphone is not in the live scene" : j.mic.state === "silent" ? "No sound" : j.mic.state === "loud" ? `Too loud, the signal clips (${db} dB)` : `Sound is coming in (${db} dB)`;
   }
   for (const n of j.notes || []) { const li = document.createElement("li"); li.textContent = n; notes.append(li); }

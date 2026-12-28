@@ -1,7 +1,9 @@
 # Camera (app/)
 - `server.py` page and WebSocket (own thread), `core.py` state, cameras, takes (GLib loop owns it, the web thread only `post`s),
   `loop.py` loop station, `video.py` cameras, layout, preview and file, `engine.c` sound, `devices.py` device lists, `sync.py`
-  clap measure, `web/` the page (`ui.css` generated, never edited). A command the page may send: `COMMANDS` in `server.py`.
+  clap measure, `web/` the page. A command the page may send: `COMMANDS` in `server.py`.
+- The two pages share `ui.css` (`app/web/ui.css` and `obs/ui.css` must stay identical: tokens, pickers, buttons, switches,
+  pills, dialogs). Page layout lives in `camera.css` and `panel.css`. Design contract: `PRODUCT.md` and `DESIGN.md`.
 - The page captures nothing: sound and picture stay on this PC, the preview is JPEG, newest picture only.
 - The engine owns the only audio clock: input n = timeline n - t0, output n = timeline n - t0 + L (L = measured headphone delay).
 - Two inputs (`in`, `in2`) are summed into the loops; a take's raw file holds 3 interleaved channels (microphone, second
