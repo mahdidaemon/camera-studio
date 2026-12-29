@@ -24,7 +24,7 @@
 No Python environment is created: the app uses the system Python, which provides PyGObject.
 
 ```sh
-git clone https://github.com/emoubarak/camera-studio && cd camera-studio
+git clone https://github.com/mahdidaemon/camera-studio && cd camera-studio
 mkdir -p ~/.local/bin
 ln -s "$PWD/camera-studio" ~/.local/bin/camera-studio
 camera-studio install            # config and user units, nothing started
