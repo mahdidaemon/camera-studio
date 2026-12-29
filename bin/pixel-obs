@@ -82,6 +82,7 @@ COMMANDS = ("vertical", "horizontal", "rotate", "flip", "mirror", "off", "measur
 # Origins allowed to frame the panel come from the config (frame_ancestors).
 # The page and its files (allow list); relative URLs, valid locally and behind a reverse proxy
 FILES = {"/ui.css": ("text/css; charset=utf-8", "ui.css"), "/panel.css": ("text/css; charset=utf-8", "panel.css"),
+            "/fonts/Geist.woff2": ("font/woff2", "fonts/Geist.woff2"), "/fonts/GeistMono.woff2": ("font/woff2", "fonts/GeistMono.woff2"),
             "/fonts/Inter.woff2": ("font/woff2", "fonts/Inter.woff2"), "/icon.svg": ("image/svg+xml", "icon.svg"),
             "/icon-192.png": ("image/png", "icon-192.png"), "/icon-512.png": ("image/png", "icon-512.png"),
             "/manifest.webmanifest": ("application/manifest+json", "manifest.webmanifest")}

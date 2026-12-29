@@ -2,33 +2,33 @@
 name: camera-studio
 mode: operate
 colors:
-  bg-canvas: { light: "#f5f5f6", dark: "#141414" }
-  bg-sidebar: { light: "#efeff1", dark: "#141414" }
-  bg-surface: { light: "#ffffff", dark: "#1a1a1a" }
-  bg-recessed: { light: "#f1f1f3", dark: "#181818" }
-  bg-control: { light: "rgba(20,20,20,0.06)", dark: "rgba(255,255,255,0.07)" }
-  border-hairline: { light: "rgba(20,20,20,0.075)", dark: "rgba(255,255,255,0.065)" }
-  border-strong: { light: "rgba(20,20,20,0.13)", dark: "rgba(255,255,255,0.11)" }
-  text-primary: { light: "#1c1c1e", dark: "#f2f2f2" }
-  text-secondary: { light: "#5f5f64", dark: "#a3a3a7" }
-  text-faint: { light: "#6c6c71", dark: "#8c8c91" }
-  action-primary: { light: "#1a1a1a", dark: "#f0f0f0" }
-  action-primary-ink: { light: "#ffffff", dark: "#141414" }
-  accent: { light: "#0071e3", dark: "#2f8fff" }
-  ok: { light: "#186f3b", dark: "#4cc38a" }
-  warn: { light: "#9a4d00", dark: "#e8a13d" }
-  danger: { light: "#bd261f", dark: "#ff6b63" }
-  stage: { light: "#111113", dark: "#111113" }
+  bg-rail: { light: "#f5f5f5", dark: "#050505" }
+  bg-canvas: { light: "#fcfcfc", dark: "#09090b" }
+  bg-sidebar: { light: "#f5f5f5", dark: "#050505" }
+  bg-surface: { light: "#f1f1f2", dark: "#121215" }
+  bg-recessed: { light: "#f2f2f4", dark: "#0e0e11" }
+  bg-control: { light: "rgba(9,9,11,0.06)", dark: "#1b1b1f" }
+  border-hairline: { light: "rgba(9,9,11,0.08)", dark: "rgba(255,255,255,0.08)" }
+  border-strong: { light: "rgba(9,9,11,0.15)", dark: "rgba(255,255,255,0.15)" }
+  text-primary: { light: "#09090b", dark: "#fafafa" }
+  text-secondary: { light: "#52525b", dark: "#a1a1aa" }
+  text-dim: { light: "#63636e", dark: "#82828c" }
+  action-primary: { light: "#09090b", dark: "#fafafa" }
+  action-primary-ink: { light: "#fafafa", dark: "#09090b" }
+  ok: { light: "#166534", dark: "#22c55e" }
+  warn: { light: "#92400e", dark: "#f59e0b" }
+  danger: { light: "#b91c1c", dark: "#f87171" }
+  stage: { light: "#09090b", dark: "#09090b" }
 typography:
-  body: "InterVar, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
-  mono: "ui-monospace, 'SF Mono', Menlo, monospace"
+  body: "'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+  mono: "'Geist Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace"
   weights: [400, 500, 600]
   scale: "title 20/600, section 13/500, body 14/400, row 14/500, meta 12/400"
 spacing: [4, 8, 10, 12, 14, 16, 20, 24, 32]
 radii:
   control: "8px"
-  card: "14px"
-  modal: "16px"
+  surface: "12px"
+  modal: "14px"
   chip: "6px"
 icons: "inline Lucide-style SVG · 1.6px stroke · 14/16px · currentColor"
 ---
@@ -39,28 +39,28 @@ icons: "inline Lucide-style SVG · 1.6px stroke · 14/16px · currentColor"
 A quiet recording desk: neutral chrome so the live picture, the loop ring and the waveform layers carry all the color, with red only while something is actually recording.
 
 ## Chrome vs Moments
-- **Chrome (95 %)**: one neutral ramp per theme (light canvas `#f5f5f6`, surface `#ffffff`; dark canvas `#141414`, surface `#1a1a1a`), borders 6.5-13 % opacity, zero card shadows, primary action solid neutral (light dark/white, dark light/dark), status in quiet tinted pills.
-- **Moment signature**: the stage (camera preview or loop ring on `#111113`) and the colored layer dots and waveforms; red record state only while filming or recording a loop.
+- **Chrome (95 %)**: Harness Design System v2.1 ("Monochrome Precision", Grok Bot style) — light rail `#f5f5f5`, canvas `#fcfcfc`, surface `#f1f1f2`; dark rail `#050505`, canvas `#09090b`, surface `#121215`, borders 8-15 % opacity, zero dark-mode shadows, zero decorative blue, primary action solid neutral (`#fafafa` / `#09090b` dark, `#09090b` / `#fafafa` light), status in quiet tinted pills.
+- **Moment signature**: the stage (camera preview or loop ring on `#09090b`) and the colored layer dots and waveforms; red record state only while filming or recording a loop.
 
 ## Token Intent (when to use / never)
 - `action-primary`: one solid neutral action per view (Record, Record a loop, Save, Done). Secondary and ghost actions stay quiet.
-- `accent`: links, focus ring, selected tab/filter border and selected option dot. Never as a fill on cards, rows or mode buttons.
+- `mono`: `Geist Mono` (`tabular-nums`) for live level dB, recording timer, tempo/beat/bar values.
 - `ok` / `warn` / `danger`: real state only (connected, warning, clipping, recording, destructive action), as dot, text or quiet tinted chip.
 - `stage` and layer colors `l1`-`l8`: canvas drawing only; never on labels or chrome.
 
 ## Controls & Components
 - Buttons: 36 px desktop (44 px touch), radius 8, weight 500. Pickers: one theme-matched popover (`.pick` + `.pick-menu`) replacing every native select; keyboard Enter/Space/Arrows/Escape, aria combobox/listbox.
 - Segmented controls: neutral recessed track, selected segment gets the raised neutral surface; no blue fill. Toggles stay neutral selected.
-- Surfaces: one layer per page region, hairline border, no card-in-card; dialogs are the only elevated layer.
+- Surfaces: `--card` (`#121215` / `#f1f1f2`) for camera/audio control panels, popovers, and dialogs; hairline border, no card-in-card.
 - Copy: sentence case, shortest label that keeps the meaning, metadata separated by commas, no middle-dot chains or em-dashes.
 
-## References Measured (2026-12-28)
-- `emoubarak/agentdesk` `DESIGN.md` and commits `7697eff`, `b7d948b`, `a22c8db` (the product-design pass this refonte follows): neutral ramps, picker markup and keyboard model, 44 px touch sizes.
-- `openbot-hub/openbot` `packages/brand/src/tokens.css` and `shadcn-ui/ui` `globals.css`: token-only palette, single primary/ink pair, muted foreground for metadata.
+## References Measured (2026-12-29)
+- `saddlery/template/ui/tokens.css`: Harness Design System v2.1 ("Monochrome Precision", Grok Bot style) canonical tokens and Geist / Geist Mono fonts.
+- `emoubarak/agentdesk` `DESIGN.md`: neutral ramps, picker markup and keyboard model, 44 px touch sizes.
 
 ## Non-negotiable Don'ts
-- Zero raw color or font outside the token blocks (`:root`, `[data-theme]`, dark media block).
+- Zero raw color or font outside the token blocks (`:root`, `[data-theme]`, dark media block); zero decorative blue.
 - Zero Unicode glyph or emoji as a UI icon; zero native `<select>` or visible file input.
 - Zero uppercase + tracked eyebrows, zero weight 800/900, zero em-dash or "A · B · C" chains in UI copy.
 - Zero card-in-card, zero colored left stripe, zero shadow on dark cards.
-- Text stays readable: muted and faint at least 4.5:1 on canvas and surface in both themes; nothing below 12 px.
+- Text stays readable: muted and dim at least 4.5:1 on canvas and surface in both themes; nothing below 12 px.

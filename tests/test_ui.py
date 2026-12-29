@@ -56,11 +56,11 @@ class TokensAndContrast(unittest.TestCase):
     def test_design_contract_documented(self):
         self.assertIn("# Product: camera-studio", (ROOT / "PRODUCT.md").read_text())
         d = (ROOT / "DESIGN.md").read_text()
-        for key in ("#f5f5f6", "#141414", "bg-canvas", "text-secondary", "action-primary", "stage"):
+        for key in ("#fcfcfc", "#09090b", "bg-canvas", "text-secondary", "action-primary", "stage"):
             self.assertIn(key, d)
-        self.assertIn('--bg:#f5f5f6', UI)
-        self.assertIn('--bg:#141414', UI)
-        self.assertIn("--stage-bg:#111113", UI)
+        self.assertIn("--bg:#fcfcfc", UI)
+        self.assertIn("--bg:#09090b", UI)
+        self.assertIn("--stage-bg:#09090b", UI)
 
     def test_no_raw_colour_outside_token_declarations(self):
         literal = re.compile(r"(#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\()")
